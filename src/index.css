@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  /* Fonts */
+  --font-primary: 'Work Sans', sans-serif;
+  --font-display: 'Space Mono', monospace;
+
+  /* Colors */
+  --color-background: #161616; /* Deep rich black */
+  --color-surface: #1E1E1E;
+  --color-text: #EDEDED; /* Softer white */
+  --color-text-muted: #A0A0A0;
+  --color-accent: #D4AF37; /* Classic Gold */
+  --color-accent-glow: rgba(212, 175, 55, 0.3);
+
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  font-weight: 400;
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global Noise Texture */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+a {
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: inherit;
+  transition: color 0.2s ease;
+  -webkit-tap-highlight-color: transparent; /* Remove blue highlight on mobile */
+}
+a:hover {
+  color: var(--color-accent);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #000;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 3.5em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.8em 1.6em;
+  font-size: 0.9em;
+  font-weight: 600;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+  border-color: var(--color-accent);
+  background-color: rgba(212, 175, 55, 0.05);
+  color: var(--color-accent);
+}
+
+button:focus,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Global Mobile Improvements */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 2.5em; /* More reasonable default for mobile headers */
+  }
+  
+  body {
+    font-size: 16px; /* Ensure readable base size */
+  }
+}

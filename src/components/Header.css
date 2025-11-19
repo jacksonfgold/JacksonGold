@@ -1,0 +1,100 @@
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    font-family: var(--font-display);
+    color: var(--color-text);
+    
+    /* Glassmorphism */
+    background: rgba(26, 26, 26, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    
+    transition: all 0.4s ease;
+}
+
+/* Optional: Change header style on scroll if needed later */
+
+.header-logo a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    transition: color 0.3s ease;
+    display: block;
+    padding: 5px 0; /* Touch target */
+}
+
+.header-logo a:hover {
+    color: var(--color-accent);
+}
+
+.header-nav {
+    display: flex;
+    gap: 40px;
+}
+
+.header-nav a {
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    position: relative;
+    padding: 10px 5px; /* Increased touch target */
+    transition: color 0.3s ease, opacity 0.3s ease;
+    opacity: 0.8;
+}
+
+.header-nav a:hover,
+.header-nav a.active {
+    color: var(--color-text); /* Keep white, let the underline do the work or accent */
+    opacity: 1;
+}
+
+/* Animated underline */
+.header-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 5px; /* Adjusted for padding */
+    left: 5px;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-nav a:hover::after,
+.header-nav a.active::after {
+    width: calc(100% - 10px); /* Match padding */
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        padding: 15px 20px;
+        background: rgba(26, 26, 26, 0.9); /* Less transparent on mobile for legibility */
+        backdrop-filter: blur(20px);
+    }
+
+    .header-logo a {
+        font-size: 1.3rem;
+    }
+
+    .header-nav {
+        gap: 20px;
+    }
+    
+    .header-nav a {
+        font-size: 0.9rem;
+        padding: 12px 8px; /* Even larger touch target for mobile */
+    }
+}

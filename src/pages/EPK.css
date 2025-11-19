@@ -1,0 +1,594 @@
+/* EPK Modern Redesign */
+
+.epk-container {
+    max-width: 1100px; /* Wider for a more cinematic feel */
+    margin: 0 auto;
+    padding: 100px 40px 120px;
+    color: var(--color-text);
+}
+
+/* Header */
+.epk-header {
+    text-align: center;
+    margin-bottom: 140px;
+    position: relative;
+}
+
+.epk-main-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 12vw, 8rem);
+    text-transform: uppercase;
+    line-height: 0.9;
+    margin: 0;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to bottom, #fff 0%, #ccc 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.epk-subtitle {
+    font-family: var(--font-primary);
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-top: 20px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.epk-header-actions {
+    margin-top: 40px;
+}
+
+.download-btn {
+    font-size: 0.85rem;
+    padding: 12px 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+    background: var(--color-accent);
+    color: #000;
+    border-color: var(--color-accent);
+}
+
+/* General Sections */
+.epk-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 160px;
+}
+
+.section-label {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 30px;
+    display: block;
+    position: relative;
+}
+
+/* Bio Section */
+.bio-section .lead-paragraph {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 1.5em;
+    line-height: 1.6;
+}
+
+.epk-text-wrapper p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5em;
+    color: #ccc;
+}
+
+/* Images */
+.epk-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.epk-image-wrapper img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.epk-image-wrapper:hover img {
+    transform: scale(1.02);
+}
+
+/* Press Section */
+/* .press-section {} - Grid handles layout, specific mobile overrides below */
+
+.press-quote-container {
+    padding-right: 20px;
+}
+
+.press-quote-container blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin: 0 0 30px;
+    color: var(--color-text);
+}
+
+.press-quote-container cite {
+    display: block;
+    font-size: 1.1rem;
+    font-style: normal;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+}
+
+.read-more-link {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.6;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+}
+.read-more-link:hover {
+    opacity: 1;
+    color: var(--color-accent);
+}
+
+/* Music Section */
+.music-section {
+    margin-bottom: 160px;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 60px;
+    color: var(--color-text);
+}
+
+.tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.track-card {
+    background: rgba(255,255,255,0.03);
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.3s ease;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.track-card:hover {
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.1);
+}
+
+.track-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-accent);
+    opacity: 0.5;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.track-info h4 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.track-info p {
+    font-size: 0.95rem;
+    color: #aaa;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/* Live Section */
+.performance-type {
+    margin-bottom: 40px;
+}
+
+.performance-type h4 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-accent);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+/* Influences */
+.influences-section {
+    background: rgba(255,255,255,0.02);
+    padding: 80px 40px;
+    margin: 0 -40px 160px; /* Bleed full width relative to container */
+    border-radius: 20px;
+}
+
+.influences-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.influence-column h4 {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 25px;
+    color: #888;
+    text-align: center;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.tags span {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    color: #ddd;
+    transition: all 0.3s ease;
+}
+
+.tags span:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+/* Footer Contact */
+.epk-footer {
+    text-align: center;
+    padding-bottom: 60px;
+}
+
+.contact-card {
+    border: 2px solid var(--color-accent);
+    display: inline-block;
+    padding: 40px 60px;
+    position: relative;
+}
+
+/* decorative corners */
+.contact-card::before,
+.contact-card::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--color-background);
+    transition: all 0.3s ease;
+}
+
+.contact-card h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.email-link {
+    font-size: 1.5rem;
+    color: var(--color-text);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+}
+
+.email-link:hover {
+    color: var(--color-accent);
+}
+
+.location {
+    color: #777;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .epk-container {
+        padding: 80px 20px;
+    }
+
+    .epk-section {
+        grid-template-columns: 1fr; /* Stack everything */
+        gap: 50px;
+        margin-bottom: 100px;
+    }
+
+    .epk-header {
+        margin-bottom: 80px;
+    }
+
+    /* Reorder sections so images are often first or second depending on desired flow */
+    .press-section {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+    
+    .live-section {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .press-quote-container blockquote {
+        font-size: 1.8rem;
+    }
+
+    .influences-section {
+        margin: 0 -20px 100px;
+        padding: 60px 20px;
+    }
+
+    .influences-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .email-link {
+        font-size: 1.2rem;
+    }
+    
+    .contact-card {
+        padding: 30px;
+        width: 100%;
+    }
+}
+
+/* PRINT STYLES */
+@media print {
+    /* Page Setup */
+    @page {
+        margin: 1cm;
+        size: auto; /* auto is usually A4 or Letter */
+    }
+
+    /* Reset Global Styles */
+    body, html {
+        background: #fff !important;
+        color: #000 !important;
+        overflow: visible !important;
+        height: auto !important;
+        font-size: 12pt; /* Standard print base size */
+    }
+
+    /* Hide elements not needed for print */
+    .site-header, 
+    .download-btn,
+    .epk-header-actions,
+    body::before, /* Noise texture */
+    .background-gallery, /* Main background slideshow */
+    .read-more-link,
+    .epk-footer .contact-card::before, /* Decorative elements */
+    .epk-footer .contact-card::after {
+        display: none !important;
+    }
+
+    /* Layout Resets */
+    .epk-page {
+        padding: 0 !important;
+        min-height: auto !important;
+        display: block !important;
+    }
+
+    .epk-container {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        color: #000 !important;
+    }
+
+    /* Typography Overrides */
+    h1, h2, h3, h4, p, blockquote, span {
+        color: #000 !important;
+        text-shadow: none !important;
+        -webkit-text-fill-color: #000 !important;
+    }
+
+    .epk-header {
+        margin-bottom: 2cm;
+        text-align: left;
+        border-bottom: 4px solid #000;
+        padding-bottom: 1cm;
+    }
+
+    .epk-main-title {
+        font-size: 4rem;
+        background: none;
+        color: #000;
+        letter-spacing: -0.05em;
+    }
+
+    .epk-subtitle {
+        font-size: 1.2rem;
+        color: #000;
+        letter-spacing: 0.5em;
+        margin-top: 0.5cm;
+    }
+
+    /* Section Spacing */
+    .epk-section, 
+    .epk-full-width-section, 
+    .music-section,
+    .influences-section {
+        margin-bottom: 2cm;
+        break-inside: avoid; /* Try to keep sections together */
+        display: block; /* Simplified layout */
+    }
+
+    /* Bio Layout */
+    .bio-section {
+        display: grid;
+        grid-template-columns: 1fr 2fr; /* Smaller image, more text */
+        gap: 1cm;
+        align-items: flex-start;
+    }
+
+    .epk-text-wrapper p {
+        font-size: 10pt;
+        color: #222;
+        text-align: justify;
+        margin-bottom: 1em;
+    }
+    
+    .bio-section .lead-paragraph {
+        font-size: 12pt;
+        font-weight: 700;
+        color: #000;
+    }
+
+    .section-label, 
+    .section-title {
+        color: #000;
+        border-bottom: 2px solid #000;
+        padding-bottom: 5px;
+        margin-bottom: 1cm;
+        display: inline-block;
+        font-size: 1.5rem;
+    }
+    
+    .section-title {
+        display: block;
+        text-align: left;
+        border-bottom: 2px solid #000;
+    }
+
+    /* Images */
+    .epk-image-wrapper {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        border-radius: 0;
+    }
+
+    /* Press */
+    .press-section {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1cm;
+    }
+    
+    .press-quote-container blockquote {
+        font-size: 1.8rem;
+        font-style: italic;
+        border-left: 4px solid #000;
+        padding-left: 0.5cm;
+    }
+
+    /* Tracks */
+    .tracks-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr; /* 3 columns for tracks */
+        gap: 0.5cm;
+    }
+
+    .track-card {
+        border: 1px solid #000;
+        background: none;
+        color: #000;
+        padding: 0.5cm;
+        border-radius: 0;
+        break-inside: avoid;
+    }
+
+    .track-number {
+        color: #000;
+    }
+
+    .track-info p {
+        color: #444;
+    }
+
+    /* Live Performance */
+    .live-section {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 1cm;
+    }
+
+    .performance-type h4 {
+        border-bottom: 1px solid #000;
+        color: #000;
+    }
+    
+    .performance-type p {
+        color: #222;
+    }
+
+    /* Influences */
+    .influences-section {
+        background: none;
+        border: 1px solid #eee;
+        padding: 1cm;
+        border-radius: 0;
+    }
+    
+    .tags span {
+        border: 1px solid #000;
+        color: #000;
+        background: none;
+    }
+
+    /* Footer / Contact */
+    .epk-footer {
+        margin-top: 3cm;
+        padding-bottom: 0;
+        border-top: 2px solid #000;
+        padding-top: 1cm;
+        text-align: left;
+    }
+
+    .contact-card {
+        border: none;
+        padding: 0;
+        display: block;
+        width: 100%;
+    }
+    
+    .contact-card h3 {
+        display: none; /* Already obvious */
+    }
+
+    .email-link {
+        font-size: 1.2rem;
+        color: #000;
+        font-weight: 700;
+        text-decoration: none;
+    }
+    
+    .location {
+        color: #444;
+    }
+}

@@ -1,0 +1,26 @@
+.footer {
+  padding: 40px 20px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  border-top: 1px solid rgba(255,255,255,0.1); /* More subtle border */
+}
+
+.footer .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 30px 20px 40px; /* Extra bottom padding for safe area on mobile */
+  }
+  
+  .footer p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}

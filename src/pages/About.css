@@ -1,0 +1,149 @@
+/* About Page Modern Design */
+
+.about-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 160px 40px 80px; /* Increased top padding to 160px */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Changed from center to start content slightly lower but naturally */
+}
+
+.about-header {
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.about-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 6rem);
+    text-transform: uppercase;
+    line-height: 0.9;
+    margin: 0;
+    color: var(--color-text);
+    letter-spacing: -0.03em;
+}
+
+.about-content-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 50px; /* Reduced from 60px */
+    align-items: flex-start;
+    position: relative;
+}
+
+/* Image Styles */
+.about-image-column {
+    position: sticky;
+    top: 140px; /* Adjusted for new top padding */
+}
+
+.image-frame {
+    position: relative;
+    width: 100%;
+}
+
+.image-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: grayscale(100%) contrast(1.1); /* Artistic B&W look */
+    transition: filter 0.5s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.image-frame:hover img {
+    filter: grayscale(0%) contrast(1); /* Color on hover */
+}
+
+.frame-accent {
+    position: absolute;
+    top: 15px; /* Tighter accent */
+    left: -15px;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--color-accent);
+    z-index: 1;
+    opacity: 0.6;
+    transition: transform 0.4s ease;
+}
+
+.image-frame:hover .frame-accent {
+    transform: translate(8px, -8px);
+    opacity: 1;
+}
+
+/* Text Styles */
+.about-text-column {
+    padding-top: 10px; /* Reduced padding */
+}
+
+.bio-text .lead {
+    font-family: var(--font-display);
+    font-size: 1.3rem; /* Slightly smaller */
+    line-height: 1.5;
+    margin-bottom: 30px; /* Reduced margin */
+    color: var(--color-accent);
+    border-left: 3px solid var(--color-accent);
+    padding-left: 20px;
+    font-weight: 700;
+}
+
+.bio-text p {
+    font-size: 1.05rem; /* Slightly more compact font */
+    line-height: 1.7; /* Tighter line height */
+    margin-bottom: 1.5em; /* Reduced bottom margin */
+    color: #ddd;
+    font-weight: 300;
+}
+
+.signature-block {
+    margin-top: 40px; /* Reduced margin */
+    font-family: 'Monsieur La Doulaise', cursive; /* Fallback to cursive if not loaded */
+    font-size: 3rem;
+    color: var(--color-text);
+    opacity: 0.8;
+    transform: rotate(-5deg);
+}
+
+/* Mobile Responsive */
+@media (max-width: 900px) {
+    .about-container {
+        padding: 120px 20px 80px; /* Adjusted for mobile too */
+        justify-content: flex-start;
+    }
+
+    .about-content-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-image-column {
+        position: relative;
+        top: 0;
+        max-width: 500px;
+        margin: 0 auto;
+        order: -1; /* Image on top on mobile */
+    }
+
+    .about-title {
+        text-align: center;
+        font-size: 3.5rem;
+        margin-bottom: 30px;
+    }
+    
+    .frame-accent {
+        left: 10px;
+        top: 10px;
+    }
+
+    .bio-text .lead {
+        font-size: 1.15rem;
+        border-left-width: 2px;
+        padding-left: 15px;
+        margin-bottom: 25px;
+    }
+}
